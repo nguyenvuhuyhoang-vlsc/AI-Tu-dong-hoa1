@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildPC - Máy Tính Gaming & Linh Kiện Chính Hãng</title>
+    <!-- Nhúng Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Nhúng Font Awesome để làm icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #040816;
+            --panel: #0d1324;
+            --panel-2: #111a2d;
+            --text: #f5f7ff;
+            --muted: #9fb0c9;
+            --accent: #7c3aed;
+            --accent-2: #19c7ff;
+            --accent-3: #ffb020;
+            --border: rgba(255,255,255,0.12);
+        }
+
+        body {
+            background: linear-gradient(135deg, #020611 0%, #0b1325 45%, #11192f 100%);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: rgba(9, 14, 28, 0.96) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(25, 199, 255, 0.25);
+        }
+        .nav-link {
+            color: #e6ecff !important;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-2) !important;
+        }
+        .card-product {
+            background: linear-gradient(145deg, rgba(17, 24, 39, 1), rgba(11, 18, 32, 1));
+            border: 1px solid rgba(25, 199, 255, 0.18);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(2, 8, 23, 0.3);
+        }
+        .card-product:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 18px 40px rgba(124, 58, 237, 0.28);
+        }
+        .text-cyber {
+            color: var(--accent-2);
+            text-shadow: 0 0 12px rgba(25, 199, 255, 0.18);
+        }
+        .text-accent {
+            color: var(--accent);
+        }
+        .text-muted {
+            color: var(--muted) !important;
+        }
+        .btn-cyber {
+            background: linear-gradient(135deg, var(--accent), #4f46e5 35%, var(--accent-2));
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            box-shadow: 0 8px 24px rgba(25, 199, 255, 0.22);
+        }
+        .btn-cyber:hover {
+            color: #fff;
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+        .btn-outline-accent {
+            color: var(--accent-2);
+            border: 1px solid var(--accent-2);
+            background: rgba(25, 199, 255, 0.08);
+        }
+        .btn-outline-accent:hover {
+            background: rgba(25, 199, 255, 0.18);
+            color: #fff;
+        }
+        .hero-panel {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: linear-gradient(120deg, rgba(6, 11, 24, 0.85), rgba(20, 29, 50, 0.75));
+            box-shadow: 0 18px 50px rgba(2, 6, 23, 0.45);
+        }
+        .hero-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(2, 6, 23, 0.45), rgba(15, 23, 42, 0.35)), url('4734760_2192247.jpg');
+            background-position: center 35%;
+            background-size: cover;
+            background-repeat: no-repeat;
+            transform: scale(1.03);
+            z-index: -1;
+            border-radius: inherit;
+        }
+        .hero-panel > * {
+            position: relative;
+            z-index: 1;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+        .bg-lead-form {
+            background: linear-gradient(135deg, rgba(13, 20, 36, 0.98), rgba(17, 24, 39, 0.98));
+            border: 1px solid rgba(124, 58, 237, 0.35);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+        }
+        .form-control-cyber, .form-select-cyber {
+            background-color: #020816 !important;
+            border: 1px solid rgba(255,255,255,0.14) !important;
+            color: #f8fafc !important;
+        }
+        .form-control-cyber::placeholder {
+            color: #7d8aa5;
+        }
+        .form-control-cyber:focus, .form-select-cyber:focus {
+            border-color: var(--accent-2) !important;
+            box-shadow: 0 0 0 0.2rem rgba(25, 199, 255, 0.22) !important;
+        }
+        .form-check-input {
+            border-color: rgba(255,255,255,0.28);
+            background-color: #111827;
+            width: 1.05rem;
+            height: 1.05rem;
+            margin-top: 0.2rem;
+        }
+        .form-check-input:checked {
+            background-color: var(--accent-2) !important;
+            border-color: var(--accent-2) !important;
+            box-shadow: 0 0 0 0.15rem rgba(25, 199, 255, 0.18);
+        }
+        .form-check-input:focus {
+            border-color: var(--accent-2) !important;
+            box-shadow: 0 0 0 0.2rem rgba(25, 199, 255, 0.2) !important;
+        }
+        .border-info {
+            border-color: var(--accent-2) !important;
+        }
+        footer {
+            background: linear-gradient(180deg, #020611 0%, #040a17 100%);
+            border-top: 1px solid rgba(124, 58, 237, 0.28);
+            color: #dfe8ff;
+        }
+        footer a {
+            color: #cbd5e1 !important;
+        }
+        footer a:hover {
+            color: var(--accent-2) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Thanh điều hướng (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-cyber fs-3" href="#"><i class="fa-solid fa-microchip me-2" aria-hidden="true"></i>BuildPC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">PC Nguyên Bộ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Linh Kiện Lẻ</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning fw-bold" href="pc-builder.html"><i class="fa-solid fa-wrench me-1"></i> Build PC</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Chính Sách Bảo Hành</a></li>
+                </ul>
+                <!-- Thanh tìm kiếm -->
+                <form class="d-flex me-3" role="search">
+                    <input class="form-control me-2 bg-dark text-white border-secondary" type="search" placeholder="Tìm kiếm PC, CPU, VGA..." aria-label="Search">
+                    <button class="btn btn-outline-info" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                <!-- Giỏ hàng -->
+                <div class="position-relative">
+                    <a href="#" class="btn btn-outline-light"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Banner chính (Hero Section) -->
+    <div class="container my-4">
+        <div class="hero-panel p-5 text-center rounded-4 shadow-lg">
+            <div class="badge rounded-pill px-3 py-2 mb-3" style="background: rgba(139, 92, 246, 0.2); color: #e9d5ff;">RTX 40-Series • Chính hãng 100%</div>
+            <h1 class="text-white fw-bold display-4">PC ĐỒ HỌA & PC GAMING CẤU HÌNH CAO</h1>
+            <p class="col-lg-8 mx-auto fs-5 text-light opacity-75">
+                Chuyên cung cấp các dòng PC đồ họa, PC gaming cấu hình cao sử dụng card đồ họa RTX 40-Series mới nhất. Linh kiện cam kết chính hãng 100%, bảo hành uy tín và tư vấn theo nhu cầu riêng.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                <a href="#products" class="btn btn-cyber btn-lg px-4 rounded-pill">Xem cấu hình nổi bật</a>
+                <a href="#lead-form" class="btn btn-outline-accent btn-lg px-4 rounded-pill">Nhận báo giá ngay</a>
+            </div>
+            <div class="row g-3 justify-content-center mt-3">
+                <div class="col-md-3 feature-card p-3 text-start">
+                    <div class="text-cyber fw-bold"><i class="fa-solid fa-shield-halved me-2"></i>Chính hãng 100%</div>
+                    <small class="text-muted">CPU, GPU, mainboard, SSD đều được kiểm định và bảo hành rõ ràng.</small>
+                </div>
+                <div class="col-md-3 feature-card p-3 text-start">
+                    <div class="text-cyber fw-bold"><i class="fa-solid fa-microchip me-2"></i>RTX 40-Series</div>
+                    <small class="text-muted">Card đồ họa mới nhất cho gaming, render, AI và dựng phim.</small>
+                </div>
+                <div class="col-md-3 feature-card p-3 text-start">
+                    <div class="text-cyber fw-bold"><i class="fa-solid fa-screwdriver-wrench me-2"></i>Tư vấn cấu hình</div>
+                    <small class="text-muted">Lựa chọn theo ngân sách, nhu cầu đồ họa, stream và chơi game.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Khu vực sản phẩm nổi bật (Product Grid) -->
+    <div class="container my-5" id="products">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold border-start border-4 border-info ps-2">PC ĐỒ HỌA & GAMING RTX 40-SERIES</h3>
+            <a href="#lead-form" class="text-cyber text-decoration-none">Nhận tư vấn ngay <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-4 g-4">
+            <div class="col">
+                <div class="card h-100 card-product text-white position-relative">
+                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=400" class="card-img-top p-2 rounded" alt="PC Đồ họa">
+                    <div class="card-body d-flex flex-column">
+                        <a href="product-1.html" class="stretched-link" aria-label="Xem chi tiết PC Đồ Họa"></a>
+                        <h6 class="card-title fw-bold">PC Đồ Họa Studio RTX 4070 Super</h6>
+                        <p class="card-text text-muted small mb-2">i7-14700K | 32GB RAM | SSD 1TB | RTX 4070 Super 12GB</p>
+                        <div class="mt-auto">
+                            <div class="text-danger fw-bold fs-5 mb-2">19,900,000đ</div>
+                            <a href="product-1.html" class="btn btn-cyber w-100"><i class="fa-solid fa-cart-plus me-1"></i> Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product text-white position-relative">
+                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=400" class="card-img-top p-2 rounded" alt="PC Gaming">
+                    <div class="card-body d-flex flex-column">
+                        <a href="product-2.html" class="stretched-link" aria-label="Xem chi tiết PC Gaming"></a>
+                        <h6 class="card-title fw-bold">PC Gaming RTX 4070 Ti 4K</h6>
+                        <p class="card-text text-muted small mb-2">Ryzen 7 7800X3D | 32GB RAM | SSD 2TB | RTX 4070 Ti</p>
+                        <div class="mt-auto">
+                            <div class="text-danger fw-bold fs-5 mb-2">18,500,000đ</div>
+                            <a href="product-2.html" class="btn btn-cyber w-100"><i class="fa-solid fa-cart-plus me-1"></i> Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product text-white position-relative">
+                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=400" class="card-img-top p-2 rounded" alt="PC Content Creator">
+                    <div class="card-body d-flex flex-column">
+                        <a href="product-3.html" class="stretched-link" aria-label="Xem chi tiết PC Render & Video Editing"></a>
+                        <h6 class="card-title fw-bold">PC Render & Video Editing RTX 4080</h6>
+                        <p class="card-text text-muted small mb-2">i9-14900K | 64GB RAM | SSD 2TB | RTX 4080 16GB</p>
+                        <div class="mt-auto">
+                            <div class="text-danger fw-bold fs-5 mb-2">20,000,000đ</div>
+                            <a href="product-3.html" class="btn btn-cyber w-100"><i class="fa-solid fa-cart-plus me-1"></i> Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product text-white position-relative">
+                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=400" class="card-img-top p-2 rounded" alt="PC Workstation">
+                    <div class="card-body d-flex flex-column">
+                        <a href="product-4.html" class="stretched-link" aria-label="Xem chi tiết PC Workstation"></a>
+                        <h6 class="card-title fw-bold">PC Workstation AI / 3D RTX 4090</h6>
+                        <p class="card-text text-muted small mb-2">Threadripper / Xeon | 128GB RAM | SSD 4TB | RTX 4090</p>
+                        <div class="mt-auto">
+                            <div class="text-danger fw-bold fs-5 mb-2">19,500,000đ</div>
+                            <a href="product-4.html" class="btn btn-cyber w-100"><i class="fa-solid fa-cart-plus me-1"></i> Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BỔ SUNG: 4. KHU VỰC THU LEAD TƯ VẤN (TÍCH HỢP CRM) -->
+    <div class="container my-5" id="lead-form">
+        <div class="card bg-lead-form p-4 p-md-5 rounded-3 shadow">
+            <div class="row align-items-center">
+                <!-- Tiêu đề giới thiệu form -->
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="fw-bold text-cyber mb-2"><i class="fa-solid fa-paper-plane me-2"></i>TƯ VẤN PC ĐỒ HỌA & GAMING</h3>
+                    <p class="text-muted small mb-0">Bạn muốn tối ưu cấu hình trong tầm giá cho đồ họa, render, dựng phim hoặc chơi game 4K? Điền thông tin nhu cầu, chuyên viên của Nhan PC sẽ liên hệ để đề xuất cấu hình phù hợp.</p>
+                </div>
+                <!-- Form nhập liệu -->
+                <div class="col-lg-8">
+                    <form id="crmLeadForm" onsubmit="handleFormSubmit(event)">
+                        <div class="row g-3">
+                            <!-- Trường 1: Họ và Tên (CRM: Contact Name) -->
+                            <div class="col-md-6">
+                                <label for="crm_contact_name" class="form-label small fw-semibold text-light">Họ và Tên <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-cyber" id="crm_contact_name" name="contact_name" placeholder="Ví dụ: Nguyễn Văn A" required>
+                            </div>
+                            <!-- Trường 2: Số điện thoại (CRM: Phone Number) -->
+                            <div class="col-md-6">
+                                <label for="crm_phone" class="form-label small fw-semibold text-light">Số điện thoại <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control form-control-cyber" id="crm_phone" name="phone_number" placeholder="Ví dụ: 0912xxxxxx" required>
+                            </div>
+                            <!-- Trường 3: Mức ngân sách (CRM: Budget Range) -->
+                            <div class="col-md-6">
+                                <label for="crm_budget" class="form-label small fw-semibold text-light">Ngân sách dự kiến <span class="text-danger">*</span></label>
+                                <select class="form-select form-select-cyber" id="crm_budget" name="budget_range" required>
+                                    <option value="" disabled selected hidden>-- Chọn mức ngân sách --</option>
+                                    <option value="duoi_5m">Dưới 5 Triệu</option>
+                                    <option value="5m_10m">Từ 5 - 10 Triệu</option>
+                                    <option value="10m_20m">Từ 10 - 20 Triệu</option>
+                                    <option value="tren_20m">Phân khúc cao cấp (> 20 Triệu)</option>
+                                </select>
+                            </div>
+                            <!-- Trường 4: Khu vực sinh sống (CRM: City) -->
+                            <div class="col-md-6">
+                                <label for="crm_city" class="form-label small fw-semibold text-light">Khu vực sinh sống <span class="text-muted">(Tùy chọn)</span></label>
+                                <select class="form-select form-select-cyber" id="crm_city" name="city">
+                                    <option value="" selected>-- Chọn Tỉnh / Thành phố --</option>
+                                    <option value="HCM">TP. Hồ Chí Minh</option>
+                                    <option value="HN">TP. Hà Nội</option>
+                                    <option value="DN">TP. Đà Nẵng</option>
+                                    <option value="OTHER">Khu vực Tỉnh/Thành khác</option>
+                                </select>
+                            </div>
+                            <!-- Trường 5: Loại hình lắp ráp (CRM: Lead Type) -->
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold d-block text-light">Tình trạng linh kiện <span class="text-danger">*</span></label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="lead_type" id="type_full" value="Build Full Set" checked required>
+                                    <label class="form-check-label small text-light fw-semibold" value="build_full" for="type_full">Build nguyên bộ mới</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="lead_type" id="type_part" value="Upgrade Component">
+                                    <label class="form-check-label small text-light fw-semibold" value="upgrade" for="type_part">Đã có linh kiện sẵn / Cần nâng cấp lẻ</label>
+                                </div>
+                            </div>
+                            <!-- Trường 6: Nhu cầu (CRM: Customer Need) -->
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold d-block text-light">Nhu cầu sử dụng chính (Có thể chọn nhiều) <span class="text-danger">*</span></label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="customer_need" id="need_gaming" value="Gaming">
+                                    <label class="form-check-label small text-light fw-semibold" for="need_gaming">Chơi game giải trí</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="customer_need" id="need_design" value="Design">
+                                    <label class="form-check-label small text-light fw-semibold" for="need_design">Đồ họa / Render hình ảnh, video</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="customer_need" id="need_office" value="Office">
+                                    <label class="form-check-label small text-light fw-semibold" for="need_office">Làm việc văn phòng / Học tập</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="customer_need" id="need_stream" value="Stream">
+                                    <label class="form-check-label small text-light fw-semibold" for="need_stream">Livestream / Cày giả lập</label>
+                                </div>
+                            </div>
+                            <!-- Trường 7: Ghi chú đặc biệt (CRM: Customer Note) -->
+                            <div class="col-12">
+                                <label for="crm_customer_note" class="form-label small fw-semibold text-light">Yêu cầu cụ thể hoặc tựa game bạn muốn chơi <span class="text-muted">(Tùy chọn)</span></label>
+                                <textarea class="form-control form-control-cyber" id="crm_customer_note" name="customer_note" rows="2" placeholder="Ví dụ: Cần vỏ case màu trắng, muốn chơi mượt game GTA V, Valorant..."></textarea>
+                            </div>
+                            <!-- Nút submit gửi dữ liệu -->
+                            <div class="col-12 mt-4 text-end">
+                                <button type="submit" class="btn btn-cyber px-5 py-2"><i class="fa-solid fa-paper-plane me-2"></i>Đăng Ký Tư Vấn</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Chân trang (Footer) -->
+    <footer class="py-4 mt-5">
+        <div class="container">
+            <div class="row text-md-start text-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h5 class="fw-bold text-cyber"><i class="fa-solid fa-microchip me-2" aria-hidden="true"></i>BuildPC</h5>
+                    <p class="text-muted small">Hệ thống phân phối máy tính cá nhân, linh kiện và thiết bị ngoại vi hàng đầu cao cấp.</p>
+                    <p class="text-muted small mb-0"><i class="fa-solid fa-location-dot me-2"></i> Địa chỉ Showroom: TP. Hồ Chí Minh, Việt Nam</p>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h6>Dịch vụ & Hỗ trợ</h6>
+                    <ul class="list-unstyled text-muted small mb-0">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Hướng dẫn mua trả góp</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Chính sách vận chuyển</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Tra cứu trung tâm bảo hành</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Liên hệ hỗ trợ</h6>
+                    <span class="text-info fw-bold fs-5"><i class="fa-solid fa-phone me-1"></i> 1900 xxxx</span>
+                    <p class="text-muted small mt-2 mb-0">Thời gian làm việc: 8:00 - 21:30 kể cả T7 & CN</p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center text-muted small">
+                &copy; 2026 BuildPC. All rights reserved. Designed for IT Project.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Nhúng Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Xử lý test việc đóng gói dữ liệu đẩy lên CRM -->
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Chặn việc load lại trang của form mặc định
+            
+            // Thu thập toàn bộ dữ liệu từ Form chuyển đổi thành Object dữ liệu
+            const formData = new FormData(event.target);
+            
+            // Xử lý gom các giá trị checkbox nhu cầu (Khách có thể chọn nhiều mục)
+            const selectedNeeds = [];
+            document.querySelectorAll('input[name="customer_need"]:checked').forEach(checkbox => {
+                selectedNeeds.push(checkbox.value);
+            });
+
+            if (selectedNeeds.length === 0) {
+                alert("Vui lòng chọn ít nhất một Nhu cầu sử dụng chính!");
+                return;
+            }
+
+            // Đóng gói JSON payload chuẩn bị gửi sang API Endpoint của hệ thống CRM của bạn
+            const crmPayload = {
+                contact_name: formData.get('contact_name'),
+                phone_number: formData.get('phone_number'),
+                budget_range: formData.get('budget_range'),
+                city: formData.get('city') || "Không cung cấp",
+                lead_type: formData.get('lead_type'),
+                customer_tags_need: selectedNeeds, // Truyền mảng hoặc chuỗi phân tách dấu phẩy tùy cấu hình CRM
+                customer_note: formData.get('customer_note') || "Trống"
+            };
+
+            // In log kiểm tra cấu trúc dữ liệu gửi đi
+            console.log("Dữ liệu đóng gói đẩy lên API CRM: ", crmPayload);
+            
+            // Thông báo giả định thành công (Sau này bạn sẽ thay bằng hàm fetch gửi qua API thực tế)
+            alert(`Cảm ơn ${crmPayload.contact_name}! Yêu cầu tư vấn PC với ngân sách đã gửi về CRM thành công. Đội ngũ Sale sẽ liên hệ sớm nhất.`);
+            event.target.reset(); // Clear sạch form sau khi submit thành công
+        }
+    </script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/product-navigation.js" defer></script>
+</body>
+</html>
+

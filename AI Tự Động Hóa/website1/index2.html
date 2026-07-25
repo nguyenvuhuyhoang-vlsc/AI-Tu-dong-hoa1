@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Đồ Họa Studio RTX 4070 Super | BuildPC</title>
+
+<meta name="description" content="PC Đồ Họa Studio RTX 4070 Super - Intel Core i7-14700K, RTX 4070 Super, RAM DDR5 32GB, SSD NVMe 1TB.">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+.navbar{
+    background:#111827;
+}
+
+.card-dark{
+    background:#1e293b;
+    border:none;
+    border-radius:15px;
+}
+
+.table{
+    color:white;
+}
+
+.price{
+    font-size:38px;
+    font-weight:bold;
+    color:#ff4d4d;
+}
+
+.old-price{
+    text-decoration:line-through;
+    color:#999;
+}
+
+.btn-cyber{
+    background:linear-gradient(135deg,#00d4ff,#0066ff);
+    color:white;
+    border:none;
+    padding:12px 30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-cyber:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,170,255,.4);
+}
+
+.feature{
+    background:#1e293b;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    height:100%;
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-6px);
+    background:#273549;
+}
+
+.feature i{
+    font-size:40px;
+    color:#0dcaf0;
+    margin-bottom:15px;
+}
+
+.thumb{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.thumb:hover{
+    opacity:.7;
+    transform:scale(.95);
+}
+
+footer{
+    background:#111827;
+}
+
+.badge{
+    font-size:14px;
+}
+
+.nav-tabs .nav-link{
+    color:white;
+}
+
+.nav-tabs .nav-link.active{
+    background:#0dcaf0;
+    color:black;
+    border:none;
+}
+
+/* Màu chữ trắng cho phần nội dung mô tả */
+.tab-content {
+    color: #ffffff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">
+<i class="bi bi-pc-display"></i> BuildPC
+</a>
+</div>
+</nav>
+
+<div class="container py-4">
+
+<nav>
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+<li class="breadcrumb-item"><a href="#">PC Đồ Họa</a></li>
+<li class="breadcrumb-item active text-white">RTX 4070 Super</li>
+</ol>
+</nav>
+
+<div class="row g-5">
+
+<div class="col-lg-5">
+<div class="card card-dark p-3">
+<img id="mainImage"
+src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=900"
+class="img-fluid rounded">
+
+<div class="row mt-3">
+<div class="col-4">
+<img class="img-fluid rounded thumb"
+src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=900"
+onclick="changeImage(this.src)">
+</div>
+<div class="col-4">
+<img class="img-fluid rounded thumb"
+src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=900"
+onclick="changeImage(this.src)">
+</div>
+<div class="col-4">
+<img class="img-fluid rounded thumb"
+src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=900"
+onclick="changeImage(this.src)">
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-7">
+<span class="badge bg-danger">HOT</span>
+<span class="badge bg-success">Mới</span>
+
+<h1 class="fw-bold mt-3">PC Đồ Họa Studio RTX 4070 Super</h1>
+
+<p class="text-secondary">
+Máy tính đồ họa cao cấp dành cho Designer, Editor, Kiến trúc sư và Render 3D.
+</p>
+
+<div class="price">19.900.000₫</div>
+<div class="old-price mb-4">22.900.000₫</div>
+
+<div class="table-responsive">
+<table class="table table-dark table-striped align-middle">
+<tr><th>CPU</th><td>Intel Core i7-14700K</td></tr>
+<tr><th>RAM</th><td>32GB DDR5 5600MHz</td></tr>
+<tr><th>GPU</th><td>RTX 4070 Super 12GB</td></tr>
+<tr><th>SSD</th><td>1TB NVMe Gen4</td></tr>
+<tr><th>Nguồn</th><td>850W 80 Plus Gold</td></tr>
+<tr><th>Bảo hành</th><td>24 tháng</td></tr>
+</table>
+</div>
+
+<div class="d-flex gap-3 mt-4">
+<button class="btn btn-cyber btn-lg"><i class="bi bi-cart-plus"></i> Thêm vào giỏ</button>
+<button class="btn btn-outline-light btn-lg"><i class="bi bi-chat-dots"></i> Liên hệ</button>
+</div>
+</div>
+
+</div>
+
+<!-- Ưu điểm -->
+<div class="row mt-5 g-4">
+<div class="col-md-4">
+<div class="feature">
+<i class="bi bi-lightning-charge-fill"></i>
+<h5>Hiệu năng mạnh</h5>
+<p>Render nhanh, dựng video 4K mượt mà.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="feature">
+<i class="bi bi-shield-check"></i>
+<h5>Bảo hành 24 tháng</h5>
+<p>Hỗ trợ kỹ thuật và bảo hành toàn quốc.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="feature">
+<i class="bi bi-truck"></i>
+<h5>Miễn phí giao hàng</h5>
+<p>Áp dụng toàn quốc với đơn hàng PC.</p>
+</div>
+</div>
+</div>
+
+<!-- Khối Mô tả sản phẩm -->
+<div class="card card-dark mt-5">
+<div class="card-body">
+
+<ul class="nav nav-tabs" id="tabs">
+<li class="nav-item">
+<button class="nav-link active" data-bs-toggle="tab" data-bs-target="#mota">Mô tả sản phẩm</button>
+</li>
+</ul>
+
+<div class="tab-content pt-4">
+<div class="tab-pane fade show active" id="mota">
+<p>PC Đồ Họa Studio RTX 4070 Super được tối ưu cho:</p>
+<ul>
+<li>Adobe Photoshop</li>
+<li>Illustrator</li>
+<li>Premiere Pro</li>
+<li>After Effects</li>
+<li>Blender</li>
+<li>3Ds Max</li>
+<li>Lumion</li>
+<li>DaVinci Resolve</li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<footer class="py-4 mt-5">
+<div class="container text-center text-secondary">
+© 2026 BuildPC Store
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function changeImage(src){
+    document.getElementById("mainImage").src = src;
+}
+</script>
+
+</body>
+</html>
